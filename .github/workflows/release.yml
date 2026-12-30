@@ -1,0 +1,41 @@
+name: release
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: write
+jobs:
+  windows:
+    runs-on: windows-latest
+    env:
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+      TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: actions/setup-node@v4
+        with:
+          node-version: lts/*
+      - run: npm install
+      - run: cargo test -p task_manager --lib
+      - id: notes
+        shell: bash
+        run: |
+          { echo "body<<END"; cat RELEASE_NOTES.md; echo; echo END; } >> "$GITHUB_OUTPUT"
+      - uses: tauri-apps/tauri-action@v0
+        with:
+          projectPath: .
+          tagName: ${{ github.ref_name }}
+          releaseName: ${{ github.ref_name }}
+          releaseBody: ${{ steps.notes.outputs.body }}
+          releaseDraft: true
+      - name: Add SHA-256 to latest.json
+        shell: pwsh
+        run: |
+          $exe = Get-ChildItem target/release/bundle/nsis/*-setup.exe | Select-Object -First 1
+          gh release download $env:GITHUB_REF_NAME -p latest.json --clobber
+          $j = Get-Content latest.json -Raw | ConvertFrom-Json
+          $j | Add-Member sha256 (Get-FileHash $exe -Algorithm SHA256).Hash -Force
+          $j | ConvertTo-Json -Depth 9 | Set-Content latest.json -Encoding utf8NoBOM
+          gh release upload $env:GITHUB_REF_NAME latest.json --clobber

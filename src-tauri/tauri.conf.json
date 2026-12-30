@@ -1,0 +1,45 @@
+{
+    "productName":  "PC Control Center",
+    "version":  "1.0.0",
+    "identifier":  "com.riko.pcc",
+    "build":  {
+                  "frontendDist":  "../dist",
+                  "devUrl":  "http://localhost:1420",
+                  "beforeDevCommand":  "npm run dev",
+                  "beforeBuildCommand":  "npm run build"
+              },
+    "app":  {
+                "windows":  [
+                                {
+                                    "title":  "PC Control Center",
+                                    "width":  1100,
+                                    "height":  740,
+                                    "minWidth":  800,
+                                    "minHeight":  580,
+                                    "theme":  "Dark"
+                                }
+                            ]
+            },
+    "bundle":  {
+                   "active":  true,
+                   "icon":  [
+                                "icons/icon.ico",
+                                "icons/icon.png"
+                            ],
+                   "targets":  [
+                                   "nsis"
+                               ],
+                   "createUpdaterArtifacts":  true
+               },
+    "plugins":  {
+                    "updater":  {
+                                    "pubkey":  "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDlFMTMyNDAzMThCMERBQjgKUldTNDJyQVlBeVFUbmlrT211LytESnh6aFUyRkFqWWR0U1BlTVRXaUJ6WHlzbFh5alBsOE5WNnQK",
+                                    "endpoints":  [
+                                                      "https://github.com/gamesyasin480-gif/pc-control-center/releases/latest/download/latest.json"
+                                                  ],
+                                    "windows":  {
+                                                    "installMode":  "passive"
+                                                }
+                                }
+                }
+}

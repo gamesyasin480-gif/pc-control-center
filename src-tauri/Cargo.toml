@@ -1,0 +1,15 @@
+[package]
+name = "pc_control_center"
+version = "1.0.0"
+edition = "2021"
+[dependencies]
+tauri = { version = "2", features = [] }
+pcc-monitor = { path = "../crates/monitor" }
+task_manager = { path = "../crates/system" }
+serde_json = "1"
+tauri-plugin-updater = "2"
+sha2 = "0.10"
+pcc-color = { path = "../crates/color" }
+sysinfo = "0.32"
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
