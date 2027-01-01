@@ -1,6 +1,6 @@
 {
     "productName":  "PC Control Center",
-    "version":  "1.0.0",
+    "version":  "1.0.1",
     "identifier":  "com.riko.pcc",
     "build":  {
                   "frontendDist":  "../dist",
@@ -33,7 +33,7 @@
                },
     "plugins":  {
                     "updater":  {
-                                    "pubkey":  "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDlFMTMyNDAzMThCMERBQjgKUldTNDJyQVlBeVFUbmlrT211LytESnh6aFUyRkFqWWR0U1BlTVRXaUJ6WHlzbFh5alBsOE5WNnQK",
+                                    "pubkey":  "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IEQyMTYxNDE2NUJFNDBFRjQKUldUMER1UmJGaFFXMGxyNVFsRTZtQnlYNCsxWGJoSzhGdmtieUlMNU04QXBIa01nMkNmUE5DOEMK",
                                     "endpoints":  [
                                                       "https://github.com/gamesyasin480-gif/pc-control-center/releases/latest/download/latest.json"
                                                   ],

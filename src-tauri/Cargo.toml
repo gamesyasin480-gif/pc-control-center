@@ -1,6 +1,6 @@
 [package]
 name = "pc_control_center"
-version = "1.0.0"
+version = "1.0.1"
 edition = "2021"
 [dependencies]
 tauri = { version = "2", features = [] }
